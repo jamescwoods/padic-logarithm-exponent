@@ -1,0 +1,89 @@
+{
+  "title": "The irrationality exponent of a p-adic logarithm: adelic approximation and prime divisors of the denominator",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Paper, LaTeX source, companion script and audit record for <em>The irrationality exponent of a p-adic logarithm: adelic approximation and prime divisors of the denominator</em>.</p><p><strong>Results.</strong> Here log_p is the Iwasawa logarithm, and H(u/b) = max(|u|, b) for a fraction in lowest terms. (1) If a is a nonzero rational number and log_p(a) ≠ 0, then log_p(a) is irrational and its p-adic irrationality exponent is exactly 2. (2) For a rational a with |a| ≠ 1 that is a unit at every prime of a finite set S, and every ε &gt; 0, all but finitely many reduced fractions u/b satisfy min(1, |log|a| − u/b|) · ∏_{p in S} min(1, |log_p(a) − u/b|_p) &gt; H(u/b)^(−2−ε). (3) The same product, multiplied by b/H(u/b) and by |b|_q for every prime q of a second finite set, still exceeds H(u/b)^(−2−ε) at large height. (4) So the exponent of log_p(a) is exactly 1 for denominators whose prime factors lie in a fixed finite set, and for denominators that are powers of a fixed integer prime to p. All height thresholds are ineffective.</p><p><strong>Method.</strong> The proofs compare the real and p-adic sizes of one integer interpolation determinant. They use the moving-centre interpolation theorem of Liu, Jiang and Zhang (arXiv:2610.10192, Corollary 4), an unrefereed preprint; Chudnovsky (arXiv:2610.28079) gives the same interpolation result. Following Krisman, the paper also records why the argument does not extend formally to prime divisors of the numerator.</p><p><strong>Verification.</strong> <code>python3 verify_padic_logarithm.py</code> checks one explicit parameter set and three exact valuations, for example v_2(25 log_2(3) + 44) = 14. It is a spot check and verifies no theorem. AUDIT.md records the independent audit, its computations (programs and logs in audit/) and its limits; SHA256SUMS fixes every file.</p><p><strong>AI disclosure.</strong> GPT-6.2 Astra (OpenAI): the theorems, the proofs, the manuscript and the companion script. Claude Fable 5.2 (Anthropic; session configured as claude-fable-5-2): independent adversarial audit in three rounds, independent computations, three presentational corrections and the title-page block in version 3, and the repository documentation. Gemini 4 Neon (Google): research orchestration. The relay was operated by the person listed as contributor with the role project leader. No human mathematician has checked the proofs. The work has not been peer reviewed.</p><p><strong>Licence.</strong> CC BY 4.0 for the paper, its source and the documentation; MIT for the software and logs.</p>",
+  "creators": [
+    {
+      "name": "GPT-6.2 Astra (OpenAI)"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Claude Fable 5.2 (Anthropic)",
+      "type": "Other"
+    },
+    {
+      "name": "Gemini 4 Neon (Google)",
+      "type": "Other"
+    },
+    {
+      "name": "Woods, James C.",
+      "type": "ProjectLeader"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "3",
+  "language": "eng",
+  "keywords": [
+    "irrationality exponent",
+    "irrationality measure",
+    "p-adic logarithm",
+    "Iwasawa logarithm",
+    "Diophantine approximation",
+    "adelic approximation",
+    "Ridout-type theorem",
+    "interpolation determinants",
+    "product formula",
+    "AI-generated mathematics"
+  ],
+  "notes": "Dual licence: CC BY 4.0 for text, manuscripts and documentation; MIT for software and logs. MSC 2020: 11J82 (primary); 11J61, 11J72, 11J86.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jamescwoods/padic-logarithm-exponent",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "arXiv:2610.10192",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2610.28079",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2107.00971",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1515/crll.1933.169.61",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://www.numdam.org/item/CM_1935__2__259_0/",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2612.00426v1",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2612.00506v1",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2612.00577v1",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

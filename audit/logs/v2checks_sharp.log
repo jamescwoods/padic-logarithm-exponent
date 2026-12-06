@@ -1,0 +1,15 @@
+== sharp: m=1, K=1, b=37, q=37: m=1 K=1 u=[7] b=[37] w=[4] H=40: 36 rows, 66 cols, 121 labels, T=[18]
+   Sec.11: Z = C V holds entry by entry; C, V integral; every C entry divisible by b^(lambda-beta)
+   Sec.9: d_i >= 0 and Z/Delta = D_H^M r_2^((K-1) sum h) prod b_i^d_i verified exactly; scaling bound holds
+   Sec.11: v_37(Z) >= distinct-label bound 22 on all 8 nonzero minors (smallest slack 4)
+   Sec.12: log|Z| <= non-asymptotic bound on all 8 minors (extracted term 0.0, smallest slack 1531.3)
+== sharp: m=1, K=2, b=37, q=37: m=1 K=2 u=[7] b=[37] w=[4] H=60: 60 rows, 106 cols, 416 labels, T=[11]
+   Sec.11: Z = C V holds entry by entry; C, V integral; every C entry divisible by b^(lambda-beta)
+   Sec.9: d_i >= 0 and Z/Delta = D_H^M r_2^((K-1) sum h) prod b_i^d_i verified exactly; scaling bound holds
+   Sec.11: v_37(Z) >= distinct-label bound 4 on all 8 nonzero minors (smallest slack 5)
+   Sec.12: log|Z| <= non-asymptotic bound on all 8 minors (extracted term 0.0, smallest slack 5001.0)
+== sharp: m=2, K=1, b=(41, 2*41), q=41: m=2 K=1 u=[11, -131] b=[41, 82] w=[4, 5] H=20: 24 rows, 41 cols, 96 labels, T=[10, 13]
+   Sec.11: Z = C V holds entry by entry; C, V integral; every C entry divisible by b^(lambda-beta)
+   Sec.9: d_i >= 0 and Z/Delta = D_H^M r_2^((K-1) sum h) prod b_i^d_i verified exactly; scaling bound holds
+   Sec.11: v_41(Z) >= distinct-label bound 7 on all 3 nonzero minors (smallest slack 6)
+   Sec.12: log|Z| <= non-asymptotic bound on all 3 minors (extracted term 0.0, smallest slack 593.8)

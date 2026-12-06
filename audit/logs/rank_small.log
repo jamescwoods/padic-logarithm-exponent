@@ -1,0 +1,8 @@
+set1 n=2 centres=prop trunc_F=None: H=384 rows=1152 cols=1737 rank=1152 corank=0 FULL ROW RANK  [6.0s]
+set1 n=2 centres=equal trunc_F=None: H=384 rows=1152 cols=1737 rank=1152 corank=0 FULL ROW RANK  [5.7s]
+set1 n=2 centres=gen trunc_F=None: H=384 rows=1152 cols=1737 rank=1152 corank=0 FULL ROW RANK  [5.9s]
+set1 n=2 centres=prop trunc_F=9: H=384 rows=1152 cols=1737 rank=1152 corank=0 FULL ROW RANK  [6.1s]
+set3 n=1: H=300 rows=1001 cols=1661 rank=1001 corank=0 FULL ROW RANK  [2.3s]
+set3 n=2: H=600 rows=3502 cols=6321 rank=3502 corank=0 FULL ROW RANK  [125.3s]
+set2 n=2 centres=prop: H=600 rows=2250 cols=3311 rank=2250 corank=0 FULL ROW RANK  [65.2s]
+set2 n=2 centres=equal: H=600 rows=2250 cols=3311 rank=2250 corank=0 FULL ROW RANK  [65.8s]

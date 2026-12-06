@@ -1,0 +1,10 @@
+p=2 r=9/25 m=1: (7) holds in 9 nonzero determinants; smallest slack v_p(D) - bound = 59.0
+p=2 r=9/25 m=2: (7) holds in 8 nonzero determinants; smallest slack v_p(D) - bound = 49.0
+p=2 r=9 m=1: (7) holds in 9 nonzero determinants; smallest slack v_p(D) - bound = 51.0
+p=2 r=9 m=2: (7) holds in 9 nonzero determinants; smallest slack v_p(D) - bound = 45.0
+p=3 r=28 m=1: (7) holds in 9 nonzero determinants; smallest slack v_p(D) - bound = 31.5
+p=3 r=28 m=2: (7) holds in 9 nonzero determinants; smallest slack v_p(D) - bound = 44.5
+p=3 r=55/82 m=1: (7) holds in 8 nonzero determinants; smallest slack v_p(D) - bound = 36.0
+p=3 r=55/82 m=2: (7) holds in 8 nonzero determinants; smallest slack v_p(D) - bound = 45.0
+p=5 r=126 m=1: (7) holds in 9 nonzero determinants; smallest slack v_p(D) - bound = 40.0
+p=5 r=126 m=2: (7) holds in 9 nonzero determinants; smallest slack v_p(D) - bound = 37.8

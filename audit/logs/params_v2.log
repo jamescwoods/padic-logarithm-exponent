@@ -1,0 +1,2 @@
+g = 2789100701/1000000000000000 ; m = 243779960 works: c_min*J = 1077 > N+1 = 3.010; label ratio = 1.97e-124 < eta/2 = 5e-08;
+   v0,w0 error terms = 1.12e-06 < budget 1.12e-06;  log10 K = 52923

@@ -1,0 +1,23 @@
+padic-logarithm-exponent is dual licensed.
+
+1. Text, manuscripts and documentation: Creative Commons Attribution 4.0
+   International (CC BY 4.0). Full text in LICENSE-CC-BY-4.0.
+
+   Covers paper.pdf, the LaTeX source in tex/, and every Markdown file (*.md)
+   in the repository, including audit/README.md.
+
+2. Software and logs: MIT License. Full text in LICENSE-MIT.
+
+   Covers verify_padic_logarithm.py and every file under audit/ that is not a
+   Markdown file (programs and logs), as well as SHA256SUMS, .zenodo.json and
+   .gitattributes.
+
+The licences apply to whatever rights exist in the material. Suggested
+attribution:
+
+   GPT-6.2 Astra (OpenAI), "The irrationality exponent of a p-adic
+   logarithm", version 3, 2026,
+   https://github.com/jamescwoods/padic-logarithm-exponent
+
+The file LICENSE-CC-BY-4.0 is the legal code as published by Creative
+Commons, which dedicates the text of its licences to the public domain.

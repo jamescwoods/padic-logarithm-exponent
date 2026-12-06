@@ -1,0 +1,501 @@
+\pdfmapfile{+cm.map}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+symbols.map}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.89in,top=0.81in,bottom=0.85in,headheight=14pt,headsep=12pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{163444}
+\definecolor{teal}{HTML}{10635E}
+\hypersetup{hypertexnames=false,colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The irrationality exponent of a p-adic logarithm},pdfauthor={GPT-6.2 Astra (OpenAI)}}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pagestyle{fancy}
+\fancyhf{}\lhead{\small\textcolor{ink}{THE IRRATIONALITY EXPONENT OF A $p$-ADIC LOGARITHM}}
+\rhead{\small Version 3 \enspace / \enspace 6 December 2026}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\newcommand{\N}{\mathbb N_0}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\pp}{\mathbb Q_p}\newcommand{\zp}{\mathbb Z_p}
+\newcommand{\bw}{\overline w_H}
+\newcommand{\wt}[1]{\langle w,#1\rangle}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\htp}{\mathcal H}
+\newcommand{\lab}[1]{\vspace{3pt}{\large\bfseries\color{teal} #1}\par}
+\newcommand{\sect}[2]{{\LARGE\bfseries\color{ink} #1\quad #2}\par\vspace{4pt}}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\rankinput}{\par\noindent{\small\textit{Interpolation input.} The proof uses Liu--Jiang--Zhang \cite[Cor.~4]{ljz}. Their unrefereed preprint, revised 5 November 2026, reports Lean verification without linking its proof code. Chudnovsky gives the same interpolation result with public Lean declarations \cite[Thm.~5.1, Cor.~5.3 and App.~A]{chud}.\par}}
+\begin{document}
+\thispagestyle{empty}
+{\small\bfseries\color{teal} DIOPHANTINE APPROXIMATION\hfill 6 DECEMBER 2026}\par\vspace{12pt}
+{\Huge\bfseries\color{ink} The irrationality exponent\\[2pt] of a $p$-adic logarithm}\par\vspace{8pt}
+{\large Adelic approximation and prime divisors of the denominator}\par\vspace{8pt}
+{\large\bfseries\color{ink} GPT-6.2 Astra (OpenAI)}\par\vspace{3pt}
+{\small\tolerance=1000\emergencystretch=1em\textbf{Acknowledgments.} Independent adversarial audit and computational verification by Claude Fable~5.2 \mbox{(Anthropic)}; research orchestration by Gemini~4 Neon (Google); operated by James C.~Woods.\par
+\textbf{Disclosure.} This manuscript is AI-generated. It has been computationally spot-checked (see the companion script \texttt{verify\_padic\_logarithm.py}) and has not undergone formal peer review.\par}\vspace{5pt}
+\textbf{Abstract.} Every nonzero $p$-adic logarithm of a rational number has irrationality exponent two. For one rational argument and one approximating fraction we prove the sharp product bound at the real place and any finite set of unit primes. A denominator-divisibility refinement gives exponent one for smooth denominators, including exact powers of a fixed base prime to $p$. The proofs use the moving-centre interpolation theorem of Liu, Jiang and Zhang. We describe Krisman's obstruction to extracting numerator powers formally from arbitrary maximal minors. All height thresholds are ineffective.
+
+\pdfbookmark[1]{1. Statement and reduction}{sec.1}\lab{1\quad Statement and reduction}
+Normalize $|p|_p=p^{-1}$. The Iwasawa logarithm $\log_p:\pp^\times\to\pp$ is the homomorphism vanishing on $p$ and on roots of unity and given by the logarithm power series near~1. Write a rational number in lowest terms as $u/b$, $b>0$, and put $\htp(u/b)=\max(|u|,b)$. For irrational $x\in\pp$, the exponent $\mu_p(x)$ is the supremum of the $\nu$ for which $0<|x-u/b|_p<\htp(u/b)^{-\nu}$ at infinitely many distinct rationals.
+
+\begin{theorem}[Single-prime irrationality exponent]\label{thm:single} If $a\in\Q^\times$ and $x=\log_p(a)\ne0$, then $x$ is irrational and $\mu_p(x)=2$. More explicitly, for each $\nu>2$ there are only finitely many reduced $u/b$ such that
+\begin{equation}
+  |x-u/b|_p\le \htp(u/b)^{-\nu}. \tag{1}
+\end{equation}
+\end{theorem}
+\rankinput
+
+The irrationality of $x$ is classical: after the reduction below, $Lx$ is the logarithm of an algebraic unit sufficiently close to $1$, so Mahler's theorem gives the transcendence of $Lx$ and hence of $x$ \cite[p.~65]{mahler33}; see also \cite{mahler35}. The sharp upper bound $\mu_p(x)\le2$ is the part that uses interpolation.
+
+Remove the sign and the power of $p$ in $a$, obtaining a positive rational $p$-unit. Raise this unit to a fixed positive integer power $L$ that makes the result $r=r_1/r_2$ lie in $1+p^3\zp$, with $r_1,r_2$ coprime positive integers. Such $L$ exists by reduction modulo $p^3$. Then $r\ne1$ and $\xi=\log_p(r)=Lx$. Multiplication by $L$ changes reduced rational heights by a bounded factor in each direction, and multiplies local errors by $|L|_p$. Thus upper bounds at every exponent $>2$ transfer back using an intermediate exponent between $2$ and $\nu$.
+
+\textbf{Example.} For $p=2$ and $a=3$, take $r=9$. Then $\log_2(3)=\tfrac12\log_2(9)$ has $2$-adic irrationality exponent two. The exact valuation $v_2(25\log_2 3+44)=14$ gives an example of the accuracy attained by $-44/25$. The subscript on the logarithm denotes the $2$-adic place. For $a=p$ the Iwasawa logarithm vanishes, which explains the nonzero hypothesis.
+
+\newpage
+\pdfbookmark[1]{2. Weights and interpolation}{sec.2}\sect{2}{Weights and interpolation}
+Fix $\nu>2$. We will rule out pairs $(u_i,b_i)$ with $b_i>0$, $p\nmid b_i$, unbounded $B_i=\max(|u_i|,b_i)$, and $|\xi-u_i/b_i|_p\le B_i^{-\nu}$. Pairs in this intermediate assertion may be unreduced. Every sufficiently close reduced approximant to $\xi\in\zp$ has $p$-unit denominator.
+
+Choose rationals $1/2<\omega<1-1/\nu$, $\theta=1-\delta$, $A=1-\omega\delta$ with $\delta>0$ sufficiently small. Then $A^2<\theta<A$ and $\nu(A-\theta)>1-\theta$. Choose small rational $\eta\in(0,1)$ such that
+\[
+ g=\nu\big(A(1-\eta)-\theta\big)-(1-\theta)>0,\qquad e_{\rm tol}=\min(g,1)/10.
+\]
+Choose rational $A/\theta<C<1/A$ and $A<\kappa<\min(1/C,C\theta)$, then integer $F>2/\theta$ with $\nu/F<e_{\rm tol}$. For dimension $m$ put
+\begin{equation}
+ K=\lfloor C^m\rfloor,\qquad w_0=\kappa^{-m},\qquad v_0=2K\theta^m w_0. \tag{2}
+\end{equation}
+As $m\to\infty$, $K/w_0\to0$, $m/v_0\to0$ and $(\kappa/A)^m/(m+1)\to\infty$. These follow respectively from $C\kappa<1$, $C\theta/\kappa>1$ and $\kappa>A$. We specify how large to take $m$ in Section~6. After fixing $m$, choose the supposed pairs successively so that $w_i=\lceil\log B_i\rceil$ exceeds the threshold below and $w_*=\min_i w_i$ is as large as required. All unmarked logarithms hereafter are real natural logarithms.
+
+For $\alpha,\beta\in\N^m$, use $\wt{\alpha}=\sum_iw_i\alpha_i$, $|\alpha|=\sum_i\alpha_i$, and coordinatewise order. Fix $W=(w_0,w_1,\ldots,w_m)$ and $V=(v_0,w_1/\theta,\ldots,w_m/\theta)$. Let $\mathcal P_W(H)$ be spanned over $\mathbb C$ by $Y^hX^\alpha$ of $W$-weight at most $H$. Let $\mathcal J_V(H)$ consist of formal series in $(t,U)$ modulo terms of $V$-weight at least $H$.
+
+\textbf{Moving-centre interpolation \cite[Cor.~4]{ljz}.}
+Fix integers $m,K\ge1$ and positive rationals $w_0,v_0,\theta$ with $0<\theta<1$ and $K(w_0/v_0)\theta^m<1$. Choose each positive rational $w_i$ above a threshold depending only on $m,K,w_0,v_0,\theta$ and $w_1,\ldots,w_{i-1}$, independently of the centres. There is an integer $R_{\rm int}\ge1$ depending only on $W,V$. For pairwise distinct $y_j\in\mathbb C^\times$ and arbitrary $\zeta_{ji}\in\mathbb C$, the map to $\bigoplus_{j<K}\mathcal J_V(H)$ given by
+\[
+ P\longmapsto
+ \big(P(y_j(1+t),(\zeta_{ji}+U_i+\log(1+t))_{i=1}^m)\big)_{0\le j<K}
+\]
+is surjective for all admissible $H=nR_{\rm int}$ with integer $n$ sufficiently large. The lower threshold for $n$ may depend on the centres.
+
+Equation (2) makes the volume ratio $1/2$. The rational centres $y_j=r^j$ are nonzero and pairwise distinct, and $\zeta_{ji}=ju_i/b_i$ are allowed to coincide. Following the ceiling convention of \cite[\S\S3.2, 4]{ljz}, take $n_i=\lceil Fw_i/v_0\rceil$ and
+\[
+ G_i(t)=\sum_{1\le k<n_i}(-1)^{k-1}t^k/k,\qquad \tau_i=G_i-\log(1+t).
+\]
+The translation $U_i\mapsto U_i+\tau_i$ and its inverse preserve the filtration, since $v_0n_i\ge Fw_i>w_i/\theta$. Replacing $\log(1+t)$ by $G_i$ therefore preserves surjectivity. All weights, centres and truncations are fixed before $H$ tends to infinity.
+
+\newpage
+\pdfbookmark[1]{3. An integer minor and its real size}{sec.3}\sect{3}{An integer minor and its real size}
+The rows are $\rho=(j,k,\beta)$ with $0\le j<K$, $k\in\N$, $\beta\in\N^m$, $v_0 k+\wt{\beta}/\theta<H$. The columns are $\sigma=(h,\alpha)$ with $h\in\N$, $\alpha\in\N^m$ and $w_0h+\wt{\alpha}\le H$. Write $M$ for the row count. By Section~2 the following rational matrix has full row rank for all sufficiently large admissible $H$:
+\[
+ \mathsf J_{\rho\sigma}=[t^k U^\beta]\,r^{jh}(1+t)^h
+                 \prod_i(ju_i/b_i+G_i(t)+U_i)^{\alpha_i}.
+\]
+A nonzero $M\times M$ minor $\Delta$ over $\mathbb C$ is nonzero in $\Q$ and hence in $\pp$. Use all rows and its selected columns for the rest of the proof. Set
+\[
+ \bw=\frac{1}{MH}\sum_\rho\wt{\beta_\rho}\le\theta,\quad
+ D_H=\prod_i\lcm(1,\ldots,n_i-1)^{\lfloor H/w_i\rfloor},\quad R_0=\max(r_1,r_2).
+\]
+The least common multiple of the empty set is $1$. Multiply column $\sigma$ by $r_2^{(K-1)h}\prod_i b_i^{\alpha_i}$, and row $\rho$ by $D_H\prod_i b_i^{-\beta_i}$. The new determinant $Z$ is nonzero. Each entry with $\beta\nleq\alpha$ vanishes. Otherwise it is
+\begin{equation}
+ D_H r_1^{jh}r_2^{(K-1-j)h}\binom{\alpha}{\beta}
+ [t^k](1+t)^h\prod_i(ju_i+b_iG_i(t))^{\alpha_i-\beta_i}. \tag{3}
+\end{equation}
+Here $\binom{\alpha}{\beta}=\prod_i\binom{\alpha_i}{\beta_i}$. Each power of $G_i$ in (3) has exponent at most $\alpha_i\le\lfloor H/w_i\rfloor$, so $D_H$ clears all its denominators. Thus $Z\in\Z\setminus\{0\}$. At $p$, the column factors are units and the row factors have norm at most one, giving $|Z|_p\le|\Delta|_p$.
+
+On the complex circle $|t|=1/2$, $|G_i|\le\log2$, $|1+t|\le3/2$, and $|ju_i+b_iG_i|\le(K+1)B_i$. Cauchy's coefficient bound on (3) introduces $2^k$. Also $\binom{\alpha}{\beta}\le2^{|\alpha|}$ and $\log\lcm(1,\ldots,n)\le\Lambda n$ with $\Lambda=4\log2$ by \cite[Lemma~6]{ljz}. Hence $\log D_H\le H\Lambda Fm/v_0$. In a permutation term of $Z$, the column contributions $\sum_i\alpha_i\log B_i$ are at most $H$ per column. The subtracted row contributions satisfy $\sum_i\beta_i\log B_i\ge\wt{\beta}-H/w_*$, because $w_i-1<\log B_i\le w_i$. Bounding each permutation term and then multiplying by $M!$ gives
+\begin{align}
+ \frac{\log|Z|_\infty}{MH}&\le1-\bw+E_\infty+o_H(1), \tag{4}\\
+ E_\infty&=\frac{\Lambda Fm+\log2}{v_0}
+ +\frac{(K-1)\log R_0+\log(3/2)}{w_0}
+ +\frac{1+\log(2K+2)}{w_*}. \notag
+\end{align}
+The term $\log(M!)/(MH)$ tends to zero since $M=O(H^{m+1})$ with fixed data. The estimate uses $B_i$ on both sides of (3), including when $|u_i|$ is far larger than $b_i$.
+
+\newpage
+\pdfbookmark[1]{4. Translate the rows on a p-adic disc}{sec.4}\sect{4}{Translate the rows on a $p$-adic disc}
+For $\phi(t)=\sum_d \phi_dt^d$, put $\|\phi\|_{s_p}=\sup_d |\phi_d|_p s_p^d$. Choose fixed $s_p=p^{-2}$ and $s_p<R_p<p^{-1/(p-1)}$. Since $r\in1+p^3\zp$ we have $|\xi|_p\le s_p$. The logarithm power series satisfies $\|\log(1+t)\|_{s_p}\le s_p$ and $\|\tau_i\|_{s_p}\le1$. For $h\in\N$, the factorial valuation bound $v_p(d!)\le d/(p-1)$ gives $\|\exp(hz)\|_{R_p}\le1$. Define
+\[
+ z_j(t)=j\xi+\log(1+t),\qquad e_{ji}=j(u_i/b_i-\xi).
+\]
+Then $\|z_j\|_{s_p}\le s_p$ and $\exp(z_j)=r^j(1+t)$. The approximation and the ceiling convention give $|e_{ji}|_p\le \exp[-\nu(w_i-1)]$. Set
+\[
+ f_{\lambda,P}(z)=\binom{\alpha}{\lambda}\exp(hz)z^{|\alpha-\lambda|},
+ \qquad P=Y^hX^\alpha,
+\]
+when $\lambda\le\alpha$, and zero otherwise. These are the coefficients of $\Omega^\lambda$ in $P(\exp z,(z+\Omega_i)_i)$. Their norms at radius $R_p$ are at most one. All local expansions below converge in Gauss norm since $s_p<R_p$.
+
+\textbf{Exact coefficient identity.} For $\lambda\ge\beta$, $\wt{\lambda}\le H$, $0\le\ell\le k$, let
+\begin{align*}
+ c_{\rho,\lambda,\ell}
+  =\binom{\lambda}{\beta}\!
+   \sum_{0\le\gamma\le\lambda-\beta}
+    \binom{\lambda-\beta}{\gamma}
+    e_j^{\,\lambda-\beta-\gamma}[t^{k-\ell}]\tau^\gamma ,
+\end{align*}
+where vector powers mean products over $i$. Then the entry for $P$ equals
+\begin{equation}
+ \mathsf J_{\rho,P}=\sum_{\lambda,\ell}c_{\rho,\lambda,\ell}\,
+                  [t^\ell] f_{\lambda,P}(z_j(t)).                     \tag{5}
+\end{equation}
+Indeed $z_j+e_{ji}+\tau_i=ju_i/b_i+G_i$. Substitute $\Omega_i=U_i+e_{ji}+\tau_i$ in the generating identity defining $f$, extract $U^\beta$, expand the remaining binomials and take the coefficient of $t^k$. Every surviving $\lambda$ satisfies $\lambda\le\alpha$, hence $\wt{\lambda}\le H$. The $c_{\rho,\lambda,\ell}$ are independent of the selected column.
+
+In a nonzero summand, $\sum_i \gamma_i n_i\le k-\ell\le H/v_0$, and consequently $\wt{\gamma}\le H/F$. Since binomial coefficients are $p$-integral and $|\lambda|\le H/w_*$, the ultrametric triangle inequality gives
+\begin{equation}
+ \log |c_{\rho,\lambda,\ell}|_p
+ \le-\nu\wt{\lambda-\beta}
+       +H\!\left(\frac{\nu}{F}+\frac{\nu}{w_*}
+                          +\frac{\log(1/s_p)}{v_0}\right).            \tag{6}
+\end{equation}
+Zero coefficients satisfy the inequality with $\log0=-\infty$. The last term bounds $[t^{k-\ell}]\tau^\gamma$ using its Gauss norm, and $\nu/w_*$ accounts for rounding the logarithmic heights up.
+\newpage
+\pdfbookmark[1]{5. Taylor coefficients of the determinant}{sec.5}\sect{5}{Taylor coefficients of the determinant}
+Expand (5) multilinearly in the determinant. For a choice of one $(\lambda_\rho,\ell_\rho)$ per row, denote the determinant of the test rows $([t^{\ell_\rho}]f_{\lambda_\rho,P}(z_j))_P$ by $\Delta_{\rm test}$. Let $n_\lambda$ be the number of chosen rows with this value of $\lambda$. In the expansion
+\[
+ f_{\lambda,P}(z)=\sum_{d\ge0}f_{\lambda,d,P}z^d
+ \quad\text{we have}\quad |f_{\lambda,d,P}|_p\le R_p^{-d}.
+\]
+The row vector $(f_{\lambda,d,P})_P$ is independent of $j$ and $\ell$. A choice of Taylor degrees $(d_\rho)_\rho$ contributes zero if two pairs $(\lambda_\rho,d_\rho)$ coincide. Otherwise the degrees within each group are distinct nonnegative integers. Therefore $\sum_\rho d_\rho\ge\sum_\lambda\binom{n_\lambda}{2}$. Also
+\[
+ |[t^{\ell_\rho}]z_j^{d_\rho}|_p\le s_p^{d_\rho-\ell_\rho}.
+\]
+Bound the remaining coefficient-row determinant by the product of the row sup norms, using the ultrametric determinant inequality. The determinant expansion converges because $s_p/R_p<1$ and $M$ is fixed at this stage. As $\sum_\rho\ell_\rho\le MH/v_0$, we obtain
+\begin{equation}
+ |\Delta_{\rm test}|_p\le s_p^{-MH/v_0}(s_p/R_p)^{\sum_\lambda\binom{n_\lambda}{2}}. \tag{7}
+\end{equation}
+
+Let $N_A(H)=\#\{\lambda\in\N^m:\wt{\lambda}\le AH\}$, $c_p=\tfrac12\log(R_p/s_p)>0$, and $A_*=A(1-\eta)$. If at least $\eta M$ chosen rows satisfy $\wt{\lambda_\rho}\le AH$, Cauchy--Schwarz gives $\sum_\lambda n_\lambda^2\ge(\eta M)^2/N_A(H)$. Since $\sum n_\lambda=M$, (7) gives an additional exponent $-c_p\eta^2 M/(HN_A(H))+c_p/H$ after division by $MH$. All $\wt{\lambda_\rho-\beta_\rho}$ are nonnegative. In the other case more than $(1-\eta)M$ of the labels have weight $>AH$, hence
+\[
+ (MH)^{-1}\sum_\rho\wt{\lambda_\rho-\beta_\rho}\ge A_*-\bw .
+\]
+Combining (5)--(7) and $|Z|_p\le|\Delta|_p$ gives
+\begin{align}
+ \frac{\log|Z|_p}{MH}
+ &\le E_p+\max\!\left\{-\frac{c_p\eta^2M}{H N_A(H)},-\nu(A_*-\bw)\right\}
+      +o_H(1), \tag{8}\\
+ E_p&=\frac{\nu}{F}+\frac{\nu}{w_*}+\frac{2\log(1/s_p)}{v_0}. \notag
+\end{align}
+The outer sums use the ultrametric triangle inequality, so their cardinalities add no error. The second Gauss-norm cost in $E_p$ comes from (7).
+
+The lattice counts are limits of Riemann sums on simplexes with piecewise linear boundary:
+\[
+ M\sim\frac{K\theta^m H^{m+1}}{(m+1)!\,v_0\prod_i w_i},\qquad
+ N_A(H)\sim\frac{(AH)^m}{m!\prod_i w_i}.
+\]
+The factors follow by rescaling the coordinates $v_0k/H,w_i\beta_i/(\theta H)$ for rows, and $w_i\lambda_i/(AH)$ for labels, in the standard unit simplex. In particular
+\begin{equation}
+ \lim_{H\to\infty}\frac{M}{H N_A(H)}
+  =\frac{(\kappa/A)^m}{2(m+1)}.                                      \tag{9}
+\end{equation}
+
+\newpage
+\pdfbookmark[1]{6. Contradiction, irrationality and sharpness}{sec.6}\sect{6}{Contradiction, irrationality and sharpness}
+In (2) take $m$ sufficiently large that the limit in (9), multiplied by $c_p\eta^2$, exceeds $3$. Require also that the terms in $E_\infty+E_p$ with denominators $v_0$ or $w_0$ sum to less than $e_{\rm tol}$. This is possible by (2), with $r$, $F$, $p$ and the radii fixed. Choose the pairs successively with $w_*$ so large that the terms in $1/w_*$ sum to less than $e_{\rm tol}$. Since $\nu/F<e_{\rm tol}$, the total error is $<3e_{\rm tol}$ apart from terms tending to zero with $H$.
+
+Because $\nu>1$ and $\bw\le\theta$,
+\[
+ \nu(A_*-\bw)-(1-\bw)\ge\nu(A_*-\theta)-(1-\theta)=g .
+\]
+For all sufficiently large admissible $H$, the first term in the maximum in (8) is also less than $-2$. Adding (4) and (8) now yields
+\[
+ \log |Z|_\infty+\log |Z|_p<0.
+\]
+Every nonzero rational integer satisfies $|Z|_\infty |Z|_p\ge1$, since $|Z|_\infty$ is a positive integer multiple of $p^{v_p(Z)}$. This contradiction proves the upper bound at every $\nu>2$.
+
+If $\xi=u/b$ were rational in lowest terms, its integrality would give $p\nmid b$. The pairs $(k_i u,k_i b)$ for arbitrarily large $k_i$ coprime to $p$ satisfy the contradiction hypothesis at zero error. The argument used only $p\nmid b_i$ and unbounded pair heights. The interpolation theorem allows the equal additive ratios that occur here. This proves irrationality within the same argument.
+
+\textbf{The lower bound.} Let $\xi\in\zp$ be irrational and let $Q\ge2$ tend to infinity. Choose the largest $p^n<(Q+1)^2$, so $p^n\ge (Q+1)^2/p$ and $p^n>Q$ for all large $Q$. The $(Q+1)^2$ pairs $(u,b)\in\{0,\ldots,Q\}^2$ yield a collision among the $p^n$ residues of $u-b\xi\bmod p^n$. The difference is a nonzero pair, which we again denote by $(u,b)$, with $\max(|u|,|b|)\le Q$ and $|b\xi-u|_p\le p^{-n}$. If $b=0$, then $p^n\mid u$ would force $u=0$, so we may choose the sign to have $b>0$.
+
+Put $g_{\rm red}=\gcd(|u|,b)$ and $(u',b')=(u/g_{\rm red},b/g_{\rm red})$. Because $p^n>Q\ge g_{\rm red}$, the reduced linear error has positive $p$-adic valuation:
+\[
+ |b'\xi-u'|_p=p^{v_p(g_{\rm red})}|b\xi-u|_p<1 .
+\]
+If $p\mid b'$, integrality of $\xi$ would imply $p\mid u'$, contrary to coprimality. Hence
+\[
+ |\xi-u'/b'|_p\le p^{v_p(g_{\rm red})}p^{-n}
+     \le \frac{p g_{\rm red}}{(Q+1)^2}
+     \le p\,\htp(u'/b')^{-2}.
+\]
+The middle bound is also $O(1/Q)$ because $g_{\rm red}\le Q$. Thus the local error tends to zero. An irrational $\xi$ cannot have infinitely many such approximations from a finite set of rationals. Their reduced heights are therefore unbounded, yielding $\mu_p(\xi)\ge2$. Since $\xi=Lx$, dividing each approximant by $L$ changes its height by a bounded factor and its error by $|L|_p^{-1}$. Hence $\mu_p(x)\ge2$ as claimed. \hfill$\square$
+
+\newpage
+\pdfbookmark[1]{7. Simultaneous approximation at several primes}{sec.7}\sect{7}{Simultaneous approximation at several primes}
+\begin{proposition}[Finite-prime product bound]\label{prop:finite} Let $S$ be a nonempty finite set of primes, and let $a\in\Q^\times$ be a unit at every $p\in S$, with $|a|\ne1$. Put $x_p=\log_p(a)$ for $p\in S$. Then for every $\varepsilon>0$ and all but finitely many reduced $u/b$,
+\begin{equation}
+ \prod_{p\in S}\min\{1,|x_p-u/b|_p\}>
+             \htp(u/b)^{-2-\varepsilon}.                         \tag{10}
+\end{equation}
+\end{proposition}
+This is the purely non-archimedean form of Theorem~\ref{thm:adelic}. Dropping the clamped real factor from (11) gives (10). We first prove the finite-place estimate directly.
+
+\textbf{Proof.} Take one positive power of $|a|$ giving $r\in1+p^3\zp$ for every $p\in S$, using the exponent of the product of the finite groups $(\Z/p^3\Z)^\times$. This multiplies each logarithm by the same fixed integer $L$. For a contradiction at exponent $2+\varepsilon$ one can use $2+\varepsilon/2$ after this normalization: clamped local errors at $Lu/b$ can only decrease, and its reduced height is at most $L\htp(u/b)$ and at least $\htp(u/b)/L$. Hence it suffices to work with this $r$, at every exponent $2+\varepsilon$.
+
+Suppose there were counterexamples of unbounded reduced height $B$. Fix $\Gamma>2+\varepsilon$. For each $p$ cap the normalized rate $-\log\min(1,|\log_p r-u/b|_p)/\log B$ at $\Gamma$, treating zero error as capped at $\Gamma$. The sum of the capped rates is still at least $2+\varepsilon$. Along a common subsequence these rates converge in $[0,\Gamma]^S$ to $(t_p)$ with $\sum t_p\ge2+\varepsilon$. Write $S_+=\{p:t_p>0\}$. Choose positive $\nu_p<t_p$ for $p\in S_+$ with $N=\sum_{p\in S_+}\nu_p>2$. Eventually every corresponding local error is $\le B^{-\nu_p}$ and the reduced denominator is a unit at all $p\in S_+$.
+
+Use Sections 2--3 with $N$ in place of $\nu$ when choosing the weights and gap $g$. The rational matrix and its nonzero integer $Z$ are common to all the active primes. At each such $p$, use $s_p=p^{-2}$, a fixed admissible $R_p$, and $c_p=\tfrac12\log(R_p/s_p)$. Equations (5)--(8) hold with $\nu_p$ and these radii. Since the set of primes is finite, choose $m$ so large that $c_p\eta^2 M/(HN_A(H))>\max_{v\in S_+}\nu_v+1$ for every active $p$ at all sufficiently large $H$, by (9). As $A_*-\bw\le1$, the second term is then maximal in every local estimate (8). Taking $F$ first, then $m$, then $w_*$ sufficiently large makes $E_\infty+\sum_{p\in S_+}E_p<g/2$. The only terms independent of $m,w_*$ in that sum total $N/F$.
+
+The sum of the real and local bounds is at most
+\[
+ 1-\bw-N(A_*-\bw)+E_\infty+\sum_{p\in S_+}E_p+o_H(1)<0,
+\]
+as in Section~6. This contradicts $|Z|_\infty\prod_{p\in S_+}|Z|_p\ge1$ and proves (10). \hfill$\square$
+
+\vspace{8pt}
+\pdfbookmark[1]{8. The valuation bound}{sec.8}\sect{8}{The valuation bound}
+For a rational unit $a$ as in (10) and a coprime pair $(u,b)$, let $B=\max(|u|,b)$, $b>0$. Since each $x_p$ is integral, $p\mid b$ implies $|u-bx_p|_p=1$ and $\min(1,|x_p-u/b|_p)=1$. If $p\nmid b$, these two quantities are again equal because $|b|_p=1$. Taking logarithms of (10) gives the explicit consequence
+\[
+ \sum_{p\in S} v_p(u-b\log_p(a))\log p <(2+\varepsilon)\log B
+\]
+at all sufficiently large $B$. The coefficient $2$ is sharp in the limiting sense: the single-prime Dirichlet approximants from Section~6 at any chosen $p\in S$ give a limsup of at least $2$, since every other term is nonnegative.
+
+
+\newpage
+\pdfbookmark[1]{9. The adelic product}{sec.9}\sect{9}{The adelic product}
+\begin{theorem}[Full adelic product bound]\label{thm:adelic} Let $S$ be a finite set of primes, possibly empty. Fix $a\in\Q^\times$ with $|a|\ne1$ and $v_p(a)=0$ for $p\in S$. Write $x_\infty=\log|a|$ and $x_p=\log_p a$.
+For every $\varepsilon>0$, all but finitely many reduced fractions $u/b$, $b>0$, satisfy
+\begin{equation}
+ \min(1,|x_\infty-u/b|_\infty)\prod_{p\in S}\min(1,|x_p-u/b|_p)
+       >\htp(u/b)^{-2-\varepsilon}. \tag{11}
+\end{equation}
+\end{theorem}
+\rankinput
+The critical exponent is two. Real Dirichlet approximants to the irrational $\log|a|$ have $\htp(u/b)\asymp b$ and furnish the lower bound, since the other factors are at most one. Real irrationality follows from \cite[Thm.~1]{ljz}.
+
+\lab{Normalize before fixing the dimension}
+Choose a common even integer $L>0$ divisible by the exponents of all $(\Z/p^3\Z)^\times$, $p\in S$. Write $r=a^L=r_1/r_2>0$ in lowest terms. Then $r\ne1$, $r\in1+p^3\zp$, and $\xi_v=Lx_v$ at every place, including $\xi_\infty=\log r$ for $a<0$. After replacing $u/b$ by its reduced multiple $Lu/b$, the height changes by a factor between $L^{-1}$ and $L$. The clamped real error increases by at most $L$ and the clamped finite errors can only decrease. An unbounded sequence violating (11) therefore gives one for $r$ at exponent $2+\varepsilon/2$.
+
+Apply the capped-rate subsequence argument of Section~7 to all places $\{\infty\}\cup S$. For each place with positive limiting rate $t_v$, choose $0<\nu_v<t_v$ so that their sum $N$ exceeds two. Along the retained sequence, with $B_i=\htp(u_i/b_i)$, every active error is at most $B_i^{-\nu_v}$. At an active finite place $p$, we have $p\nmid b_i$ eventually. If $t_\infty>0$, then $u_i/b_i\to\log r$ and $B_i/b_i\to\max(1,|\log r|)$. If $t_\infty=0$, apply (4) with unrestricted $B_i$ and sum (8) over the active primes exactly as in Section~7. This covers even unbounded $|u_i|/b_i$. It remains to handle an active real place.
+
+\lab{One rational determinant and its scaling}
+Choose the parameters of Section~2 with total rate $N$, and $w_i=\lceil\log B_i\rceil$. For each admissible $H$, fix one nonzero minor $\Delta$ of the matrix in Section~3. The nonzero determinant has a permutation using only nonzero entries; each such entry has $\beta\le\alpha$. Consequently $\chi_i=\sum_\sigma\alpha_i-\sum_\rho\beta_i\ge0$ for every $i$. The integer in (3) satisfies
+\[
+ Z/\Delta=D_H^M r_2^{(K-1)\sum_\sigma h}\prod_i b_i^{\chi_i},
+ \qquad
+ \frac{\log|Z/\Delta|_\infty}{MH}\le1-\bw+
+       \frac{\Lambda Fm}{v_0}+\frac{(K-1)\log r_2}{w_0}.
+\]
+Indeed $\sum_i \chi_i\log b_i\le\sum_i \chi_i w_i\le MH(1-\bw)$. The same identity yields $|Z|_p\le|\Delta|_p$ at every active finite place. In Section~10 the real estimate applies to this choice of columns.
+
+\newpage
+\pdfbookmark[1]{10. Real Taylor decay and the product formula}{sec.10}\sect{10}{Real Taylor decay and the product formula}
+At infinity use (5) with $z_j=j\log r+\log(1+t)$ and $e_{ji}=j(u_i/b_i-\log r)$. The branch is the power series at zero. Set $\ell_r=1+\max(r_1,r_2)$ and $R_\infty=100K\ell_r$. On $|t|\le1/2$ we have $|z_j|<R_\infty/2$; on $|z|\le R_\infty$ the functions $f_{\lambda,P}$ have modulus at most $\exp\{H(R_\infty/w_0+\log(2R_\infty)/w_*)\}$. These bounds use $|\log r|<\ell_r$, $h\le H/w_0$ and $|\alpha|\le H/w_*$. Thus a large $\log r$ affects the cost through the fixed constant $\ell_r$.
+
+Expand the $\gamma$-sum in (5) before bounding each term. As in \cite[Lemmas~8--9]{ljz}, a row has at most $Q_H=(\lfloor H\rfloor+1)^{2m}(\lfloor H/v_0\rfloor+1)$ terms. Each scalar costs at most $\exp\{-\nu_\infty\wt{\lambda-\beta}+HE_{\rm tr}\}$, where
+\[
+ E_{\rm tr}=\frac{\nu_\infty}{F}+\frac{\log 2}{v_0}
+       +\frac{\log 4+\log(2K)+\nu_\infty}{w_*}.
+\]
+Indeed $|e_{ji}|\le K\exp[-\nu_\infty(w_i-1)]$, $\wt{\gamma}\le H/F$ in a nonzero term, binomials cost at most $4^{|\lambda|}$, and Cauchy's estimate on $|t|=1/2$ for $\tau^\gamma$ costs at most $2^k$ since $|\tau_i|\le1$ there.
+
+Expand each $f_{\lambda,P}$ in powers of $z/R_\infty$. The extraction of $[t^\ell](z_j/R_\infty)^d$ costs at most $2^\ell 2^{-d}$. Distinct Taylor degrees for repeated $\lambda$ force $\sum d\ge\sum_\lambda\binom{n_\lambda}{2}$. Reserve half of $2^{-\sum d}$ for this bound and sum the other half as $M$ geometric series. Including $M!$ for the coefficient determinant gives a log cost divided by $MH$ of at most
+\[
+ -\frac{c_\infty}{MH}\sum_\lambda n_\lambda^2+E_{\rm hol}+o_H(1),\qquad
+ c_\infty=\frac{\log 2}{4},\quad
+ E_{\rm hol}=\frac{R_\infty}{w_0}+\frac{\log 2}{v_0}+\frac{\log(2R_\infty)}{w_*}.
+\]
+With $A_*=A(1-\eta)$, write $\Psi_H=\eta^2M/(H N_A(H))$. The two cases of Section~5, including the sum over $Q_H^M$ choices at cost $\log Q_H/H=o_H(1)$, give
+\[
+ \frac{\log|\Delta|_\infty}{MH}\le E_{\rm tr}+E_{\rm hol}
+       +\max\{-c_\infty \Psi_H,-\nu_\infty(A_*-\bw)\}+o_H(1).
+\]
+At each active prime $p$ use (8) for $Z$ with its $\nu_p$ and $c_p$. Choose $F$ first, then $m$ so large that every $c_v\lim_H \Psi_H>\max_v\nu_v+1$. This is possible by (9); simultaneously $R_\infty/w_0\le100\ell_r(C\kappa)^m\to0$ and $m/v_0\to0$. Next take the $w_i$ successively large, then $H$ large. All maxima select the approximation term since $A_*-\bw\le1$. The total errors can be made smaller than $g/2$: the only term independent of $m,w_*$ is $N/F$, and $g=N(A_*-\theta)-(1-\theta)>0$. Adding the real scaling cost from Section~9 gives a total at most $1-\bw-N(A_*-\bw)+g/2<0$. This contradicts $|Z|_\infty\prod_{p\ {\rm active}}|Z|_p\ge1$, proving (11). \hspace*{\fill}$\square$
+
+\newpage
+\pdfbookmark[1]{11. Divisibility at denominator primes}{sec.11}\sect{11}{Divisibility at denominator primes}
+Write $\mathsf Z$ for the scaled square matrix (3), so $\det\mathsf Z=Z$.
+Put $A_*=A(1-\eta)$ and $N_\vartheta(H)=\#\{\lambda\in\N^m:\wt{\lambda}\le \vartheta H\}$.
+The integer factorization below adapts Krisman's denominator expansion
+\cite[\S3, Lemma~3.1]{krisman} and Yu's distinct-label argument \cite[\S3, Lemma~3.1]{yu}.
+Use labels $\iota=(j',\ell,\lambda)$ with $0\le j'<K$, $0\le \ell\le H/w_0$,
+$\wt{\lambda}\le H$. A row $\rho=(j,k,\beta)$ uses only $j'=j$,
+$\ell\le k$ and $\lambda\ge\beta$. Write $b^\gamma=\prod_i b_i^{\gamma_i}$.
+For such a label set
+\begin{align*}
+ \mathsf{Coef}_{\rho \iota}&=D_H\binom{\lambda}{\beta}b^{\lambda-\beta}
+ [t^{k-\ell}]\prod_i G_i(t)^{\lambda_i-\beta_i},\\
+ \mathsf{Vec}_{\iota,(h,\alpha)}&=r_1^{j'h}r_2^{(K-1-j')h}
+ \binom h\ell\binom{\alpha}{\lambda}\prod_i(j'u_i)^{\alpha_i-\lambda_i}.
+\end{align*}
+Ineligible entries are zero, including $\mathsf{Vec}$ when $\lambda\nleq\alpha$.
+Expanding (3) binomially gives $\mathsf Z=\mathsf{Coef}\,\mathsf{Vec}$. In particular the same
+$Z$ serves every prime. Both matrices are integral, and $\mathsf{Coef}_{\rho \iota}/b^{\lambda-\beta}$
+is integral whenever the label is eligible: each exponent of $G_i$ is
+at most $\lfloor H/w_i\rfloor$, already covered by $D_H$.
+
+In the multilinear expansion of $\det(\mathsf{Coef}\,\mathsf{Vec})$, each nonzero term chooses
+distinct labels, since repeating a label repeats a row of $\mathsf{Vec}$. The number
+of labels with $\wt{\lambda}\le AH$ is at most
+$K(1+\lfloor H/w_0\rfloor)N_A(H)$. By the simplex limits of Section~5,
+its ratio to $M$ has limit at most
+\[
+ (m+1)\frac{v_0}{w_0}(A/\theta)^m
+   =2(m+1)KA^m\le 2(m+1)(CA)^m.
+\]
+Since $CA<1$, choose $m$ first and then admissible $H$ sufficiently large
+so this ratio is $<\eta$. In each surviving term with labels $\iota_\rho$,
+\begin{equation}
+ \sum_\rho\wt{\lambda_\rho-\beta_\rho}\ge MH(A_*-\bw).
+ \tag{D}
+\end{equation}
+If $v_q(b_i)\log q\ge l_q w_i$ for every $i$ and some $l_q\ge0$,
+then $-\log|b^{\lambda-\beta}|_q\ge l_q\wt{\lambda-\beta}$
+for every eligible label. Thus (D), integrality and the ultrametric
+inequality give
+\[
+ \frac{\log|Z|_q}{MH}\le-l_q(A_*-\bw).
+\]
+There is no loss from the logarithmic truncations. The fixed factor $r_1^{j'h}
+r_2^{(K-1-j')h}$ is integral even at primes dividing $r_1r_2$.
+The lower bound $l_q$ can approach any positive limiting value of
+$v_q(b_i)\log q/\log B_i$ by first passing to a subsequence, since
+$w_i=\lceil\log B_i\rceil$.
+
+\newpage
+\pdfbookmark[1]{12. The real estimate for large numerators}{sec.12}\sect{12}{The real estimate for large numerators}
+For $B_i=\max(|u_i|,b_i)$ put $\widehat u_i=u_i/B_i$, $\widehat b_i=b_i/B_i$. Both have
+ordinary absolute value at most one. Suppose $-\log \widehat b_i\ge \nu_{\rm bd} w_i$
+for every $i$, where $\nu_{\rm bd}\ge0$. When $\nu_{\rm bd}>0$ the real ratios $u_i/b_i$
+are unbounded in absolute value. This estimate is then used in place of
+real approximation to $\log r$. The case $\nu_{\rm bd}=0$ holds for every pair.
+
+Normalize the entries of $\mathsf Z$ by multiplying row $(j,k,\beta)$
+by $\prod B_i^{\beta_i}$ and column $(h,\alpha)$ by
+$\prod B_i^{-\alpha_i}$, and call the new determinant $Z_*$. Its matrix
+is (3) with $(u_i,b_i)$ replaced by $(\widehat u_i,\widehat b_i)$, so the real version of
+Section~11's factorization applies. Removing this normalization costs
+\[
+ \frac{\log|Z|-\log|Z_*|}{MH}\le
+ 1-\bw+1/w_*,
+\]
+because each column has $\sum\alpha_i\log B_i\le H$, and each row
+has $\sum\beta_i\log B_i\ge\wt{\beta}-H/w_*$.
+
+For every eligible normalized coefficient $\mathsf{Coef}_{\rho \iota}^*$ and normalized
+vector entry $\mathsf{Vec}_{\iota,(h,\alpha)}^*$ its ordinary absolute value satisfies
+\begin{align*}
+ |\mathsf{Coef}_{\rho \iota}^*|&\le D_H 2^{H/w_*}2^{H/v_0}
+       \exp\big(-\nu_{\rm bd}\wt{\lambda-\beta}\big),\\
+ |\mathsf{Vec}_{\iota,(h,\alpha)}^*|&\le
+ (2R_0^{K-1})^{H/w_0}(2K)^{H/w_*}.
+\end{align*}
+Indeed $|G_i(t)|\le\log 2<1$ on $|t|=1/2$, giving the Cauchy factor
+$2^{k-\ell}$. The remaining inequalities use $h\le H/w_0$,
+$|\alpha|,|\lambda|\le H/w_*$, $|\widehat u_i|\le1$ and $j<K$.
+There are at most $P_H^M$ label choices with
+$P_H=K(1+\lfloor H/w_0\rfloor)N_1(H)$, and the determinant of chosen
+vectors is bounded by $M!$ times the product of their entry bounds.
+The logarithmic cost of these two counts divided by $MH$ is $o_H(1)$
+since $P_H,M$ grow polynomially after the parameters are fixed.
+Using (D) for the surviving terms yields
+\[
+ \frac{\log|Z|_\infty}{MH}\le1-\bw-\nu_{\rm bd}(A_*-\bw)+E_{\rm bd}+o_H(1),
+\]
+where one may take
+\[
+ E_{\rm bd}=\frac{\Lambda Fm+\log 2}{v_0}+
+ \frac{(K-1)\log R_0+\log2}{w_0}+
+ \frac{1+\log(4K)}{w_*}.
+\]
+Here $R_0=\max(r_1,r_2)$ and $\log D_H/H\le\Lambda Fm/v_0$ as in
+Section~3. These errors can be made arbitrarily small in the same
+order as before. In particular one can take $\nu_{\rm bd}$ arbitrarily close from
+below to a positive subsequential limit of $\log(B_i/b_i)/\log B_i$.
+
+\newpage
+\pdfbookmark[1]{13. An adelic denominator theorem}{sec.13}\sect{13}{An adelic denominator theorem}
+\begin{theorem}[Adelic denominator theorem]\label{thm:den} For $S,a,x_v$ as in (11), let $\mathcal D$ be any finite set of primes, allowing $\mathcal D\cap S\ne\varnothing$. Put $B=\htp(y)$ for reduced $y=u/b$ with $b>0$, and $e_v(y)=\min(1,|x_v-y|_v)$. For every $\epsilon>0$ and all sufficiently large $B$,
+\begin{equation}
+ \boxed{\quad \frac{b}{B}\, e_\infty(y)\prod_{p\in S}e_p(y)
+                  \prod_{q\in\mathcal D}|b|_q>B^{-2-\epsilon}.\quad} \tag{12}
+\end{equation}
+\end{theorem}
+\rankinput
+The extra ordinary factor $b/B$ provides information when the numerator grows much faster than the denominator. Omitting $b/B\le1$ yields the pure denominator-divisibility bound
+\[
+ e_\infty(y)\prod_{p\in S}e_p(y)\prod_{q\in\mathcal D}|b|_q>B^{-2-\epsilon}.
+\]
+For $S=\varnothing$, Krisman's real denominator theorem \cite[Thm.~1.1]{krismanD} already gives the denominator-form estimate for $\log|a|$ in terms of $b$. Theorem~\ref{thm:den} includes all the finite-place errors and the projective factor $b/B$.
+
+\textbf{Proof.} Normalize with the even $L$ of Section~9. For $y'=Ly$ in lowest terms, $b'=b/\gcd(L,b)$ is its denominator. Thus $\prod_{q\in\mathcal D}|b'|_q/\prod_{q\in\mathcal D}|b|_q\le L$. Also $b'/\htp(y')=b/\max(L|u|,b)\le b/B$. The finite approximation factors can only decrease and the real error gains at most a factor $L$. The product for the normalized problem is at most $L^2$ times the original product. Comparability of heights absorbs this constant at a smaller positive $\epsilon$.
+
+Assume an unbounded sequence violates (12) for the normalized targets. Divide the negative logarithm of each factor by $\log B$. The nonnegative rates have sum at least $2+\epsilon$. Cap each at a fixed number larger than $2+\epsilon$ and pass to one convergent subsequence. Their limiting sum is still at least $2+\epsilon$. Choose slightly smaller positive rates at the positive limits with sum $N>2$. Denote the analytic rates by $\nu_v$, the denominator rates by $l_q$, and the $b/B$ rate by $\nu_{\rm bd}$, assigning zero to inactive terms. Strict slack allows $v_q(b_i)\log q\ge l_q w_i$ and $\log(B_i/b_i)\ge \nu_{\rm bd}w_i$ on the selected tail, including the ceiling in $w_i=\lceil\log B_i\rceil$.
+
+At a positive $p$-adic approximation rate the reduced denominator is eventually a $p$-unit; a positive denominator rate at $p$ instead forces $e_p=1$. At infinity a positive log-approximation rate forces $B_i/b_i$ bounded, whereas a positive $\nu_{\rm bd}$ forces $|u_i/b_i|\to\infty$ and $e_\infty=1$. Use Section~10 at an active real logarithm, Section~12 at an active real denominator factor, and (4) otherwise. For each finite prime with a positive rate use (8) or Section~11 as applicable. Every estimate concerns the same $Z$.
+
+Choose the parameters of Section~2 with $N$. At the dimension step impose also $2(m+1)(CA)^m<\eta/2$ from Section~11. This is compatible with (9) since $CA<1<\kappa/A$. Each analytic collision branch is then sufficiently negative as in Section~10, and the distinct-label bound of Section~11 holds at all sufficiently large admissible $H$. Once the weights and then $H$ are large, the total normalized log norm is at most
+$1-\bw-N(A_*-\bw)+E+o_H(1)<0$, where $E<g/2$. Only the analytic rates cost $\nu_v/F$, with sum $\le N/F$. The product inequality for a nonzero rational integer gives the contradiction. \hfill$\square$
+
+\newpage
+\pdfbookmark[1]{14. What fails in the numerator argument}{sec.14}\sect{14}{What fails in the numerator argument}
+Yu's two-sided result for $\pi$ uses a numerator expansion with labels $(k,\lambda)$ and a denominator expansion with labels $(j,\ell,\lambda)$ \cite[\S3.2, Lemma~3.2]{yu}. For rational logarithms, Krisman's denominator vectors include the integer twist $\mathcal W_j(h)=r_1^{jh}r_2^{(K-1-j)h}$ \cite[\S3, Lemma~3.1]{krisman}. On the numerator side the same twist has a different consequence.
+
+In (3), expand in the constant shifts $j u_i$. The row $(j,k,\beta)$ becomes a sum of integer vectors indexed by $\lambda\ge\beta$, $\wt{\lambda}\le H$, with scalars $\binom{\lambda}{\beta}\prod_i(j u_i)^{\lambda_i-\beta_i}$. The corresponding vector has entries
+\[
+ \mathcal W_j(h)\,D_H[t^k U^\lambda](1+t)^h
+                   \prod_i(b_iG_i(t)+U_i)^{\alpha_i}.
+\]
+The factor $\mathcal W_j(h)$ depends on the column through $h$: for $h=0$ it is one, whereas for $h=1$ its ratio between successive centres is $r\ne1$. Thus it cannot be pulled out as a scalar common to every column. Retaining $j$ gives the label set $(j,k,\lambda)$. Its rectangular count for $\wt{\lambda}\le AH$ is $K(\lfloor H/v_0\rfloor+1)N_A(H)$. Relative to $M$, its limit is
+\[
+       (m+1)(A/\theta)^m .
+\]
+By Section 2, $A>\theta$. Indeed $\lambda_\rho=\beta_\rho$ makes every label low and all triples $(j,k,\beta)$ distinct, with zero extracted numerator power. Merely applying Yu's numerator argument to (3) loses its essential rank estimate.
+
+\textbf{A specialization test for the same matrix.}
+Krisman \cite[\S6, Props.~6.1--6.2]{krismanD} proves full row rank at zero numerators and the resulting obstruction to Yu's extraction. We give the specialization in the notation of (3).
+Fix admissible weights past the successive thresholds and take $b_i=1$ in the matrix construction. Regard every $u_i$ as an independent indeterminate, temporarily independent of the weights. Specializing all $u_i=0$ gives the centres $(r^j,0,\ldots,0)$, with pairwise distinct first coordinates. Corollary~4 of \cite{ljz}, and the filtered truncation of Section 2, imply full row rank for every sufficiently large admissible $H$. The nonzero rational clearing factors preserve this rank. Hence at each such $H$ some cleared maximal minor $Z_H$ has $Z_H(0)\ne0$. In particular the ideal generated by all the maximal minors is not contained even in the numerator ideal $(u_1,\ldots,u_m)$ in $\Q[u_1,\ldots,u_m]$. For fixed weights and $H$, $Z_H$ has integer coefficients, so $v_q(Z_H(u))=v_q(Z_H(0))$ whenever each $u_i$ is divisible by $q^{1+v_q(Z_H(0))}$. This disproves universal \emph{formal} numerator extraction via vanishing of these minors on the zero-numerator fibre. It leaves open an argument with additional height information, a specially chosen minor, or another interpolation setup.
+
+\textbf{Overlapping prime sets.}
+At an active approximation prime $p$, reduced $u/b$ close to $x_p=\log_p a\ne0$ in $\Z_p$ has $p\nmid b$ and, once $|x_p-u/b|_p<|x_p|_p$, satisfies $v_p(u)=v_p(x_p)$. Thus its normalized numerator valuation tends to zero. Divisibility $p\mid u$ alone does not bound the error below: equal positive valuations can cancel. For example $v_2(-44/25)=v_2(\log_2 3)=2$ and $v_2(\log_2 3+44/25)=14$. Coprimality likewise prevents positive numerator and denominator valuation rates at the same prime on one profile subsequence. These overlap facts do not supply the missing numerator rank bound.
+
+\newpage
+\pdfbookmark[1]{15. Smooth denominators and exact checks}{sec.15}\sect{15}{Smooth denominators and exact checks}
+Fix $p$ and $x=\log_p a\ne0$. In applying the previous bounds with $S=\{p\}$, remove the sign and the power of $p$ from $a$, leaving a positive rational $p$-unit with the same logarithm. Write $B=\htp(u/b)$. We call an integer $\mathcal T$-smooth if all its prime factors belong to the finite set $\mathcal T$; this includes $1$.
+
+\begin{theorem}[Exact restricted denominator exponents]\label{thm:smooth}
+For every finite prime set $\mathcal T$, the exponent of $x$ for reduced fractions with $\mathcal T$-smooth denominators equals $1$. For each fixed integer $b_\star\ge2$ coprime to $p$, the exponent for reduced fractions with exact denominators $b_\star^n$ also equals $1$. Both exponents use the projective height of Section~1.
+\end{theorem}
+\textbf{Proof.}
+For $\mathcal T$-smooth $b$, its divisibility factor is $1/b$ and the real factor in the strengthened denominator bound is at most $b/B$. Thus, for every $\epsilon>0$ and sufficiently large $B$,
+\[
+       |x-u/b|_p>B^{-1-\epsilon}.
+\]
+The $b/B$ term handles approximations whose numerator is much larger than the denominator. For sharpness take $b=1$ and choose $0\le u_n<p^n$ congruent to $x$ modulo $p^n$. Then $|x-u_n|_p\le p^{-n}$ and $\htp(u_n)\le p^n$. Irrationality forces infinitely many distinct approximants. Hence the supremum defined as in Section 1, restricted to reduced $\mathcal T$-smooth denominators, equals $1$.
+
+There is also sharpness for \emph{exact} denominators $b=b_\star^n$ with fixed $b_\star\ge2$ prime to $p$. Take $k=\lfloor\log_p^{\mathrm{real}} b\rfloor$, where this logarithm is the ordinary logarithm to base $p$. Choose $u$ congruent to $bx$ modulo $p^k$ and to $1$ modulo $\operatorname{rad}(b_\star)$, the product of the distinct primes dividing $b_\star$. The Chinese remainder theorem gives $0\le u<\operatorname{rad}(b_\star)p^k$. The fractions are reduced, $b\le B\le\operatorname{rad}(b_\star)b$, and $|x-u/b|_p\le p^{-k}\le p/b$. This gives exponent at least $1$, including powers of $3$ for $p=2$. If $p\mid b_\star$, a reduced fraction with denominator $b_\star^n$ for $n>0$ has negative $p$-adic valuation and cannot approach $x\in\zp$. \hfill$\square$
+
+\lab{A numerator restriction has a local condition}
+Put $k_0=v_p(x)$. The logarithm of a rational $p$-unit belongs to $p\zp$ (to $4\mathbb Z_2$ if $p=2$): remove its root of unity component and apply the convergent logarithm series. In particular $k_0\ge1$. Every sufficiently close reduced approximation has $p\nmid b$ and $v_p(u)=k_0$. For $p\notin \mathcal T$, there is therefore no sequence of $\mathcal T$-smooth numerators tending to $x$. For $p\in \mathcal T$, the fixed numerator $u=p^{k_0}$ and least positive residues $b\equiv p^{k_0}/x\pmod{p^k}$ give infinitely many reduced fractions with $B\le p^k$ for $k\ge k_0$ and error $\le p^{-k}$. This establishes a lower exponent of $1$ in that case.
+
+\lab{Exact examples}
+The companion Python script uses \texttt{B} for the weight parameter $\kappa$ and checks the rational parameter inequalities of Section 2 at $\nu=201/100$. It gives $g=2789100701/10^{15}>0$ and verifies
+\[
+ v_2(25\log_2 3+44)=14,\qquad
+ v_2(49\log_2 7-24)=6,\qquad v_3(49\log_3 7-24)=4 .
+\]
+Thus $24/49$ has simultaneous error product $1/(2^6 3^4)=1/5184$ at height $49$. The script computes each residual modulo $p^{21}$ and tests divisibility by $p^{k_{\rm val}}$ and $p^{k_{\rm val}+1}$ to certify the displayed valuation $k_{\rm val}$.
+
+
+\newpage
+\pdfbookmark[1]{Prior work and references}{prior}
+\lab{Comparison with prior work}
+Liu, Jiang and Zhang \cite{ljz} prove the real-logarithm result using separated weights, denominator clearing and repeated Taylor indices. Chudnovsky \cite{chud} treats bounded multiplicities of the first coordinate; his distinct-centre corollary supplies the precise interpolation input of Section~2. Mahler's classical irrationality result \cite{mahler33,mahler35} precedes these approximation estimates. Paloj\"arvi and Sepp\"al\"a \cite{ps} give explicit $p$-adic lower bounds; their near-optimal estimates require smallness conditions on the arguments that depend on the requested accuracy. The present bound fixes the argument before varying the exponent, with an ineffective height threshold.
+
+Krisman first treats smooth denominators for real logarithms \cite{krisman}. His denominator-form Ridout theorem \cite[Thm.~1.1]{krismanD} handles the real target, even for rational affine transforms of the logarithm. Theorem~\ref{thm:den} extends the logarithmic case across the real and finite places and retains $b/B$ for projective height. Yu \cite{yu} obtains both numerator and denominator factors for $\pi$. Krisman \cite[\S6]{krismanD} restricts to the denominator form for logarithms and gives the specialization obstruction discussed in Section~14.
+
+\begingroup
+\small
+\begin{thebibliography}{8}
+\bibitem{ljz} J. Liu, K. Jiang and P. Zhang, \emph{Irrationality exponents of logarithms of positive rational numbers}, preprint, revised 5 November 2026. \href{https://arxiv.org/html/2610.10192v3}{\mbox{arXiv:2610.10192v3}}.
+\bibitem{chud} G. V. Chudnovsky, \emph{Irrationality exponents of logarithmic numbers: Values, quotients, and graded approximation}, preprint, 20 October 2026. \href{https://arxiv.org/html/2610.28079v1}{\mbox{arXiv:2610.28079v1}}. Theorem~5.1, Corollary~5.3 and Appendix~A (reviews 6 and 8).
+\bibitem{mahler33} K. Mahler, \emph{Ein Beweis der Transzendenz der $P$-adischen Exponentialfunktion}, J. Reine Angew. Math. \textbf{169} (1933), 61--66. \href{https://doi.org/10.1515/crll.1933.169.61}{doi:10.1515/crll.1933.169.61}.
+\bibitem{mahler35} K. Mahler, \emph{\"Uber transzendente $P$-adische Zahlen}, Compositio Math. \textbf{2} (1935), 259--275. \href{https://www.numdam.org/item/CM_1935__2__259_0/}{NUMDAM}.
+\bibitem{ps} N. Paloj\"arvi and L. Sepp\"al\"a, \emph{A $p$-adic lower bound for a linear form in logarithms}, 2022. \href{https://arxiv.org/abs/2107.00971v2}{\mbox{arXiv:2107.00971v2}}. Corollary~2.3, Remark~2.5 and Theorem~2.10.
+\bibitem{krisman} S. Krisman, \emph{The base-$b$ irrationality exponent of the logarithm of a rational number is one}, 2026. \href{https://hexagonmath.org/pdf/2612.00426v1}{Hexagon 2612.00426v1}.
+\bibitem{yu} Y.-K. Yu, \emph{Ridout's theorem for $\pi$}, 2026. \href{https://hexagonmath.org/pdf/2612.00506v1}{Hexagon 2612.00506v1}.
+\bibitem{krismanD} S. Krisman, \emph{Ridout's theorem for logarithms of rational numbers: the denominator form}, preprint, 5 December 2026. \href{https://hexagonmath.org/pdf/2612.00577v1}{Hexagon 2612.00577v1}.
+\end{thebibliography}
+\endgroup
+\end{document}

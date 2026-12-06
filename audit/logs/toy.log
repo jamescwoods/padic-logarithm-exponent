@@ -1,0 +1,15 @@
+r=9/25 xi=log_2 r, approximant u/b=-16/337, B=337, v_2(b xi - u)=22, local exponent nu=2.620
+K=2 theta=3/4 w0=1 v0=3 w1=6 F=3 T=6 H=30: M=50 rows, 96 columns, D_H=lcm(1..5)^5
+(I1) all 4800 entries (3) are integers and match D_H*row*col*L;  entrywise Cauchy bound holds (max log ratio 0.00)
+(I4) bound (6) holds for every nonzero coefficient (closest margin -33.48 in natural-log units)
+(I3) proven lower bound for v_2(Delta) from (5)-(7): 25   (label multiplicities {0: 20, 1: 16, 2: 10, 3: 4, 4: 0, 5: 0})
+     full row rank: yes (greedy minor nonzero).  log|Z| = 2013.6 <= (I2) bound 2630.2;  v_2(Z) = 1272, v_2(Delta) = 772 >= 25
+     12 nonzero minors tested (1 greedy + random): every one satisfies (I2) and (I3); smallest v_2(Delta) seen = 738
+
+r=9 xi=log_2 r, approximant u/b=-88/25, B=88, v_2(b xi - u)=15, local exponent nu=2.322
+K=3 theta=2/3 w0=1 v0=4 w1=5 F=7/2 T=5 H=20: M=33 rows, 55 columns, D_H=lcm(1..4)^4
+(I1) all 1815 entries (3) are integers and match D_H*row*col*L;  entrywise Cauchy bound holds (max log ratio 0.00)
+(I4) bound (6) holds for every nonzero coefficient (closest margin -24.63 in natural-log units)
+(I3) proven lower bound for v_2(Delta) from (5)-(7): 84   (label multiplicities {0: 15, 1: 12, 2: 6, 3: 0, 4: 0})
+     full row rank: yes (greedy minor nonzero).  log|Z| = 923.3 <= (I2) bound 1357.8;  v_2(Z) = 714, v_2(Delta) = 450 >= 84
+     12 nonzero minors tested (1 greedy + random): every one satisfies (I2) and (I3); smallest v_2(Delta) seen = 431

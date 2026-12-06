@@ -1,0 +1,2 @@
+# Keep every file byte-identical in all checkouts: SHA256SUMS covers the working tree.
+* -text

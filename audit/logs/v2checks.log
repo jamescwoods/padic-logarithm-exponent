@@ -1,0 +1,25 @@
+== m=1, K=1, v0<w0, denominator 3^4: m=1 K=1 u=[7] b=[81] w=[5] H=40: 30 rows, 51 cols, 99 labels, T=[23]
+   Sec.11: Z = C V holds entry by entry; C, V integral; every C entry divisible by b^(lambda-beta)
+   Sec.9: d_i >= 0 and Z/Delta = D_H^M r_2^((K-1) sum h) prod b_i^d_i verified exactly; scaling bound holds
+   Sec.11: v_3(Z) >= distinct-label bound 68 on all 8 nonzero minors (smallest slack 474)
+   Sec.12: log|Z| <= non-asymptotic bound on all 8 minors (extracted term 0.0, smallest slack 1216.0)
+== m=1, K=2, v0<w0, large numerator: m=1 K=2 u=[2003] b=[3] w=[8] H=80: 60 rows, 95 cols, 374 labels, T=[22]
+   Sec.11: Z = C V holds entry by entry; C, V integral; every C entry divisible by b^(lambda-beta)
+   Sec.9: d_i >= 0 and Z/Delta = D_H^M r_2^((K-1) sum h) prod b_i^d_i verified exactly; scaling bound holds
+   Sec.11: v_3(Z) >= distinct-label bound 6 on all 8 nonzero minors (smallest slack 1310)
+   Sec.12: log|Z| <= non-asymptotic bound on all 8 minors (extracted term 39.0, smallest slack 4969.6)
+== m=2, K=1, v0<w0, denominators 2*3^2 and 5*3^3: m=2 K=1 u=[11, -131] b=[18, 135] w=[3, 5] H=20: 29 rows, 51 cols, 120 labels, T=[8, 13]
+   Sec.11: Z = C V holds entry by entry; C, V integral; every C entry divisible by b^(lambda-beta)
+   Sec.9: d_i >= 0 and Z/Delta = D_H^M r_2^((K-1) sum h) prod b_i^d_i verified exactly; scaling bound holds
+   Sec.11: v_3(Z) >= distinct-label bound 19 on all 4 nonzero minors (smallest slack 416)
+   Sec.12: log|Z| <= non-asymptotic bound on all 4 minors (extracted term 0.0, smallest slack 780.9)
+== m=1, K=3, v0<w0, prime dividing r1 r2, j'=0 rows: m=1 K=3 u=[-12] b=[50] w=[4] H=48: 51 rows, 91 cols, 507 labels, T=[6]
+   Sec.11: Z = C V holds entry by entry; C, V integral; every C entry divisible by b^(lambda-beta)
+   Sec.9: d_i >= 0 and Z/Delta = D_H^M r_2^((K-1) sum h) prod b_i^d_i verified exactly; scaling bound holds
+   Sec.11: v_5(Z) >= distinct-label bound 0 on all 8 nonzero minors (smallest slack 866)
+   Sec.12: log|Z| <= non-asymptotic bound on all 8 minors (extracted term 0.0, smallest slack 5113.5)
+== m=1, K=2, v0>w0 (trivial matching exists): m=1 K=2 u=[7] b=[81] w=[5] H=25: 44 rows, 81 cols, 312 labels, T=[5]
+   Sec.11: Z = C V holds entry by entry; C, V integral; every C entry divisible by b^(lambda-beta)
+   Sec.9: d_i >= 0 and Z/Delta = D_H^M r_2^((K-1) sum h) prod b_i^d_i verified exactly; scaling bound holds
+   Sec.11: v_3(Z) >= distinct-label bound 0 on all 8 nonzero minors (smallest slack 348)
+   Sec.12: log|Z| <= non-asymptotic bound on all 8 minors (extracted term 0.0, smallest slack 3990.9)

@@ -1,0 +1,14 @@
+displayed valuations (independent code):
+  v_2(25 log_2 3 - (-44)) = 14
+  v_2(49 log_2 7 - (24)) = 6
+  v_3(49 log_3 7 - (24)) = 4
+  24/49: error product 1/5184 at height 49 (exponent 2.198)
+d = v_p(log_p a) >= 1 (>= 2 at p = 2) on 160 random rational p-units
+a=3, p=2: d=v_p(x)=2; integer, exact-denominator (B0=3) and fixed-numerator constructions all verified
+a=7, p=3: d=v_p(x)=1; integer, exact-denominator (B0=10) and fixed-numerator constructions all verified
+a=2, p=5: d=v_p(x)=1; integer, exact-denominator (B0=6) and fixed-numerator constructions all verified
+a=9/25, p=2: d=v_p(x)=4; integer, exact-denominator (B0=15) and fixed-numerator constructions all verified
+a=-7/4, p=3: d=v_p(x)=1; integer, exact-denominator (B0=2) and fixed-numerator constructions all verified
+H=900: low-label ratio Sec.11 = 11.2625 (limit 11.5200 = 2(m+1)K A^m = 11.5200);  Sec.14 = 5.2192 (limit (m+1)(A/theta)^m = 5.3333)
+H=3600: low-label ratio Sec.11 = 11.4542 (limit 11.5200 = 2(m+1)K A^m = 11.5200);  Sec.14 = 5.3042 (limit (m+1)(A/theta)^m = 5.3333)
+H=14400: low-label ratio Sec.11 = 11.5035 (limit 11.5200 = 2(m+1)K A^m = 11.5200);  Sec.14 = 5.3260 (limit (m+1)(A/theta)^m = 5.3333)

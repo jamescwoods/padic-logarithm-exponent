@@ -1,0 +1,6 @@
+obstruction case, trunc_F=None: H=240 rows=520 cols=1017 rank=415 corank=105 DEFICIENT  [0.5s]
+obstruction case, trunc_F=9: H=240 rows=520 cols=1017 rank=415 corank=105 DEFICIENT  [0.4s]
+m=2 mixed case, trunc_F=None: H=240 rows=1020 cols=1757 rank=1008 corank=12 DEFICIENT  [0.5s]
+m=2 mixed case, trunc_F=5: H=240 rows=1020 cols=1757 rank=1008 corank=12 DEFICIENT  [0.4s]
+obstruction case, trunc_F=1/2 (illegal, F < 1/theta): H=240 rows=520 cols=1017 rank=369 corank=151 DEFICIENT  [0.1s]
+set1 n=4 centres=prop: H=768 rows=3840 cols=6545 rank=3840 corank=0 FULL ROW RANK  [281.5s]
